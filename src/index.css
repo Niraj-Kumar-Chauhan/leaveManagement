@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--brand: #0ea5e9;
+}
+
+body {
+	font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background-image: radial-gradient(1200px 600px at 10% -10%, rgba(14,165,233,0.12), transparent), radial-gradient(800px 400px at 90% 0%, rgba(16,185,129,0.12), transparent);
+	@apply text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+}
+
+/* Remove light gradient in dark mode to reveal dark background */
+.dark body {
+	background-image: none !important;
+	background-color: #0f172a; /* slate-900 */
+}
+
+.btn {
+	@apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors;
+}
+.btn-primary {
+	@apply bg-sky-600 text-white hover:bg-sky-700;
+}
+.btn-secondary {
+	@apply bg-white text-sky-700 ring-1 ring-sky-200 hover:bg-sky-50 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-700;
+}
+.card {
+	@apply bg-white rounded-xl shadow-card dark:bg-slate-800;
+}
+
+.pill {
+	@apply text-xs px-2 py-1 rounded-full bg-sky-100 text-sky-700 dark:bg-slate-700 dark:text-slate-100;
+}
+.icon-btn {
+	@apply h-9 w-9 grid place-items-center rounded-md ring-1 ring-slate-200 hover:bg-slate-50 cursor-pointer dark:ring-slate-700 dark:hover:bg-slate-700;
+}
+.glass {
+	@apply bg-white/70 backdrop-blur dark:bg-slate-800/70;
+}
+.gradient-text {
+	background: linear-gradient(90deg, #0ea5e9, #22c55e);
+	-webkit-background-clip: text;
+	        background-clip: text;
+	color: transparent;
+}
+
+/* Form controls - ensure readable in dark mode */
+input, select, textarea {
+	@apply bg-white text-slate-900 border-slate-200;
+}
+.dark input, .dark select, .dark textarea {
+	@apply bg-slate-700 text-slate-100 border-slate-600 placeholder-slate-300;
+}
+input::placeholder, textarea::placeholder {
+	@apply text-slate-400;
+}
+.dark input::placeholder, .dark textarea::placeholder {
+	@apply text-slate-300;
+}
+
+/* Tables and dividers */
+table thead tr {
+	@apply border-b border-slate-200;
+}
+.dark table thead tr {
+	@apply border-slate-700;
+}
+table tbody tr {
+	@apply border-slate-200;
+}
+.dark table tbody tr {
+	@apply border-slate-700;
+}
+
+
